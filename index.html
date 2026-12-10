@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf6ed">
+  <meta name="description" content="ENDLESS FALL: explorá un pequeño planeta fantástico, elegí tu dificultad, esquivá obstáculos y reuní monedas brillantes.">
+  <title>ENDLESS FALL — El pequeño planeta</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" id="brand-home" aria-label="ENDLESS FALL, volver al inicio">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name">ENDLESS <b>FALL</b></span>
+        <span class="brand-edition">PLANETA 01</span>
+      </a>
+      <div class="topbar-stats">
+        <div class="top-chip coin-chip" title="Monedas acumuladas">
+          <span class="coin-symbol" aria-hidden="true">✧</span>
+          <span class="chip-caption">MONEDAS</span>
+          <strong id="wallet-value">0</strong>
+        </div>
+        <div class="top-chip record-chip" title="Tu mejor puntuación">
+          <span class="chip-caption">MEJOR VIAJE</span>
+          <strong id="best-value">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro-row" aria-label="Descripción del juego">
+      <div>
+        <p class="eyebrow">UN PEQUEÑO MUNDO, UN VIAJE SIN FINAL</p>
+        <h1>Un planeta para <em>explorar.</em></h1>
+      </div>
+      <p class="intro-copy">Volá, esquivá los objetos del camino y reuní pequeñas luces doradas mientras recorrés la pradera.</p>
+    </section>
+
+    <section class="game-stage" id="game-stage" aria-label="Mundo de juego">
+      <canvas id="game-canvas" aria-label="ENDLESS FALL. Usa las flechas o WASD para moverte en las cuatro direcciones. En móvil, arrastra la criatura."></canvas>
+
+      <div class="game-hud is-hidden" id="game-hud" aria-live="polite">
+        <div class="hud-stat">
+          <span class="hud-label">PUNTOS</span>
+          <strong id="score-value">0</strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">MONEDAS</span>
+          <strong class="hud-coins"><span aria-hidden="true">✧</span><span id="run-coins-value">0</span></strong>
+        </div>
+        <div class="hud-stat hud-distance">
+          <span class="hud-label">RECORRIDO</span>
+          <strong id="distance-value">0 m</strong>
+        </div>
+        <div class="hud-difficulty" id="difficulty-label">MUY FÁCIL</div>
+        <button class="pause-button" id="pause-button" type="button" aria-label="Pausar partida" title="Pausar">Ⅱ</button>
+      </div>
+
+      <div class="screen-overlay" id="screen-overlay">
+        <!-- Menú principal -->
+        <section class="game-panel menu-panel" id="start-screen" aria-labelledby="start-title">
+          <div class="panel-kicker"><span class="sparkle">✦</span> BIENVENIDO A LA PRADERA <span class="sparkle">✦</span></div>
+          <h2 class="menu-title" id="start-title">ENDLESS <em>FALL</em></h2>
+          <p class="panel-copy">Un planeta diminuto, un camino sin final y una pequeña criatura lista para explorar.</p>
+
+          <div class="menu-summary">
+            <div class="summary-item">
+              <span class="summary-icon">🏆</span>
+              <span class="summary-label">MEJOR VIAJE</span>
+              <strong id="menu-best">0</strong>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item">
+              <span class="summary-icon coin-symbol">✧</span>
+              <span class="summary-label">TUS MONEDAS</span>
+              <strong id="menu-coins">0</strong>
+            </div>
+          </div>
+
+          <button class="primary-button" id="play-button" type="button">COMENZAR VIAJE <span aria-hidden="true">→</span></button>
+          <div class="secondary-actions">
+            <button class="secondary-button" id="catalog-button" type="button"><span aria-hidden="true">▦</span> CATÁLOGO</button>
+            <button class="secondary-button" id="help-button" type="button"><span aria-hidden="true">⌘</span> CÓMO JUGAR</button>
+          </div>
+          <div class="menu-footnote"><span class="status-dot"></span> PRIMER PLANETA · PRADERA INFINITA</div>
+        </section>
+
+        <!-- Selección de dificultad antes de entrar al recorrido. -->
+        <section class="game-panel difficulty-panel is-hidden" id="difficulty-screen" aria-labelledby="difficulty-title" aria-hidden="true">
+          <div class="panel-kicker"><span class="sparkle">✦</span> PREPARÁ TU RECORRIDO <span class="sparkle">✦</span></div>
+          <h2 id="difficulty-title">¿CÓMO QUERÉS JUGAR?</h2>
+          <p class="panel-copy">Elegí el ritmo de tu aventura. Podés cambiarlo antes de cada partida.</p>
+          <div class="mode-grid" role="group" aria-label="Seleccionar dificultad">
+            <button class="mode-card" type="button" data-difficulty-mode="easy" aria-pressed="false">
+              <span class="mode-icon mode-icon-easy" aria-hidden="true">☀</span>
+              <strong>FÁCIL</strong>
+              <small>Más espacio y obstáculos tranquilos.</small>
+              <span class="mode-tag">PARA EXPLORAR</span>
+            </button>
+            <button class="mode-card" type="button" data-difficulty-mode="medium" aria-pressed="false">
+              <span class="mode-icon mode-icon-medium" aria-hidden="true">🌿</span>
+              <strong>MEDIO</strong>
+              <small>Un reto equilibrado desde el inicio.</small>
+              <span class="mode-tag">EQUILIBRADO</span>
+            </button>
+            <button class="mode-card" type="button" data-difficulty-mode="hard" aria-pressed="false">
+              <span class="mode-icon mode-icon-hard" aria-hidden="true">⚡</span>
+              <strong>DIFÍCIL</strong>
+              <small>Más velocidad y menos tiempo para reaccionar.</small>
+              <span class="mode-tag">PARA EXPERTOS</span>
+            </button>
+            <button class="mode-card is-selected" type="button" data-difficulty-mode="progressive" aria-pressed="true">
+              <span class="mode-icon mode-icon-progressive" aria-hidden="true">✧</span>
+              <strong>PROGRESIVO</strong>
+              <small>Empieza fácil y sube hasta extra difícil.</small>
+              <span class="mode-tag">RECOMENDADO</span>
+            </button>
+          </div>
+          <button class="primary-button" id="begin-run-button" type="button">EMPEZAR A JUGAR <span aria-hidden="true">→</span></button>
+          <button class="text-button" id="mode-back-button" type="button">VOLVER AL MENÚ</button>
+        </section>
+
+        <!-- Catálogo: estructura lista para completar en futuras versiones. -->
+        <section class="game-panel catalog-panel is-hidden" id="catalog-screen" aria-labelledby="catalog-title" aria-hidden="true">
+          <div class="panel-kicker"><span class="sparkle">✦</span> COLECCIONÁ A TU MANERA <span class="sparkle">✦</span></div>
+          <h2 id="catalog-title">CATÁLOGO</h2>
+          <p class="panel-copy">Este espacio será nuestra colección. Pronto vas a poder descubrir y elegir nuevos detalles para tus viajes.</p>
+          <div class="catalog-grid">
+            <article class="catalog-card">
+              <div class="catalog-art creature-art" aria-hidden="true"><span>◕</span><i>✦</i></div>
+              <strong>Criaturas</strong>
+              <small>Compañeras de viaje</small>
+              <span class="coming-soon">PRÓXIMAMENTE</span>
+            </article>
+            <article class="catalog-card">
+              <div class="catalog-art trail-art" aria-hidden="true"><span>✧</span><i>· · ·</i></div>
+              <strong>Estelas</strong>
+              <small>Pequeños rastros de luz</small>
+              <span class="coming-soon">PRÓXIMAMENTE</span>
+            </article>
+            <article class="catalog-card">
+              <div class="catalog-art world-art" aria-hidden="true"><span>●</span><i>✿</i></div>
+              <strong>Mundos</strong>
+              <small>Nuevos lugares por visitar</small>
+              <span class="coming-soon">PRÓXIMAMENTE</span>
+            </article>
+          </div>
+          <button class="primary-button" id="catalog-back-button" type="button">VOLVER AL INICIO <span aria-hidden="true">←</span></button>
+        </section>
+
+        <!-- Pantalla de ayuda y controles. -->
+        <section class="game-panel help-panel is-hidden" id="help-screen" aria-labelledby="help-title" aria-hidden="true">
+          <div class="panel-kicker"><span class="sparkle">✦</span> UNOS CONSEJOS ANTES DE SALIR <span class="sparkle">✦</span></div>
+          <h2 id="help-title">CÓMO JUGAR</h2>
+          <p class="panel-copy">La criatura avanza automáticamente. Vos decidís cómo esquivar el recorrido.</p>
+          <div class="help-list">
+            <div class="help-row"><span class="help-icon">↕</span><div><strong>Movete en cuatro direcciones</strong><small>Usá las flechas o W, A, S, D. En celular o computadora también podés arrastrar.</small></div></div>
+            <div class="help-row"><span class="help-icon">◌</span><div><strong>Mantenete dentro de la zona</strong><small>La criatura puede moverse alrededor de su ruta, pero no salir del círculo de control.</small></div></div>
+            <div class="help-row"><span class="help-icon">✧</span><div><strong>Reuní monedas</strong><small>Pasá cerca de las luces doradas. Se guardan para tus próximos viajes.</small></div></div>
+            <div class="help-row"><span class="help-icon">Ⅱ</span><div><strong>Tomate un descanso</strong><small>Podés pausar la partida cuando lo necesités.</small></div></div>
+          </div>
+          <button class="primary-button" id="help-back-button" type="button">ENTENDIDO <span aria-hidden="true">→</span></button>
+        </section>
+
+        <!-- Pausa -->
+        <section class="game-panel compact-panel is-hidden" id="pause-screen" aria-labelledby="pause-title" aria-hidden="true">
+          <div class="panel-kicker"><span class="sparkle">✦</span> DESCANSO EN EL PLANETA <span class="sparkle">✦</span></div>
+          <h2 id="pause-title">PAUSA</h2>
+          <p class="panel-copy">Tu pequeño viaje está detenido. Todo seguirá donde lo dejaste.</p>
+          <div class="pause-stats"><span>PUNTOS <strong id="pause-score">0</strong></span><span>MONEDAS <strong id="pause-coins">0</strong></span></div>
+          <button class="primary-button" id="resume-button" type="button">CONTINUAR <span aria-hidden="true">→</span></button>
+          <button class="text-button" id="pause-home-button" type="button">VOLVER AL INICIO</button>
+        </section>
+
+        <!-- Fin de partida -->
+        <section class="game-panel compact-panel result-panel is-hidden" id="gameover-screen" aria-labelledby="gameover-title" aria-hidden="true">
+          <div class="panel-kicker"><span class="sparkle">✦</span> FIN DEL VIAJE <span class="sparkle">✦</span></div>
+          <h2 id="gameover-title">¡BUEN VIAJE!</h2>
+          <p class="panel-copy">Cada recorrido te lleva un poquito más lejos. ¿Probamos otra vez?</p>
+          <div class="result-grid">
+            <div class="result-tile"><span>PUNTOS</span><strong id="final-score">0</strong></div>
+            <div class="result-tile"><span>MONEDAS</span><strong id="final-coins">0</strong></div>
+            <div class="result-tile"><span>RECORRIDO</span><strong id="final-distance">0 m</strong></div>
+            <div class="result-tile"><span>RÉCORD</span><strong id="final-best">0</strong></div>
+          </div>
+          <button class="primary-button" id="restart-button" type="button">VOLVER A INTENTAR <span aria-hidden="true">→</span></button>
+          <button class="text-button" id="gameover-home-button" type="button">VOLVER AL INICIO</button>
+        </section>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span><i class="footer-dot"></i> EXPLORÁ · ESQUIVÁ · SEGUÍ VIAJANDO</span>
+      <span class="footer-version">BETA 0.3.3 · PRIMER PLANETA</span>
+    </footer>
+  </main>
+</body>
+</html>
