@@ -1,2 +1,2 @@
 # Confiteria-Americana-UJMD
-Glux tutti frutti renovation
+Glux tutti frutti
