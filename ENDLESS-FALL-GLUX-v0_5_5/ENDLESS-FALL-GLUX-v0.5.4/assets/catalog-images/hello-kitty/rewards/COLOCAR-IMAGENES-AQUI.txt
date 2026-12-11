@@ -1,3 +1,0 @@
-Coloca aquí los premios de temporada Hello Kitty: premio-01.png (termo), premio-02.png (peluche), premio-03.png (kit de accesorios).
-
-Después de copiar una imagen, abre assets/catalog-images/photo-map.js y cambia active:false por active:true en la entrada correspondiente. No cambies la ruta ni el ID.
