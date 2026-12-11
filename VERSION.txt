@@ -1,5 +1,0 @@
-ENDLESS FALL × GLUX — v0.5.4
-Actualización: imagen de inicio reemplazada por la imagen proporcionada y video de colaboración actualizado y ubicado en la esquina inferior derecha de la pantalla principal.
-La lógica del juego (game.js) permanece sin cambios.
-
-v0.5.5 — Fotografías reales de REALES.pdf colocadas: 10 stickers Hello Kitty, 4 chicles Hello Kitty (nuevo espacio chicle-04), termo (premio-01 y producto-01) y taza (producto-03). Pendientes: ver respuesta de entrega. game.js sin cambios.
