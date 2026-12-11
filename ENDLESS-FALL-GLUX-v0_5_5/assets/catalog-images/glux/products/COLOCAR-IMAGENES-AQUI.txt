@@ -1,3 +1,0 @@
-Coloca aquí las fotografías de productos GLUX normales: producto-01.png a producto-04.png, siguiendo el orden actual de la página Productos renovados.
-
-Después de copiar una imagen, abre assets/catalog-images/photo-map.js y cambia active:false por active:true en la entrada correspondiente. No cambies la ruta ni el ID.

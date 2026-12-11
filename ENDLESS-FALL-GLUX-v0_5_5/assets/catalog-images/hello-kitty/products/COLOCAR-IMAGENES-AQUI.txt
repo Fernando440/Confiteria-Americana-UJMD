@@ -1,3 +1,0 @@
-Coloca aquí las 3 fotografías de productos/merch de la colaboración: producto-01.png a producto-03.png. Se reutilizan en las dos vistas de productos de temporada.
-
-Después de copiar una imagen, abre assets/catalog-images/photo-map.js y cambia active:false por active:true en la entrada correspondiente. No cambies la ruta ni el ID.

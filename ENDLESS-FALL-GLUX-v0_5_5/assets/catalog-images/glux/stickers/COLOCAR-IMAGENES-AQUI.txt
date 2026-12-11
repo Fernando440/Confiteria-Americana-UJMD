@@ -1,3 +1,0 @@
-Coloca aquí los stickers principales GLUX: tf01.png a tf15.png para Tattoo Flash y gp01.png a gp20.png para Glux Pop.
-
-Después de copiar una imagen, abre assets/catalog-images/photo-map.js y cambia active:false por active:true en la entrada correspondiente. No cambies la ruta ni el ID.
